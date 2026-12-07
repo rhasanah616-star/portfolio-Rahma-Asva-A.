@@ -1,0 +1,439 @@
+/* =====================================================
+   style.css - dipakai oleh semua halaman
+   ===================================================== */
+
+/* ---------- 1. VARIABEL WARNA ----------
+   Ganti warna di sini, semua halaman ikut berubah. */
+:root {
+  --biru: #1d5fe8;        /* biru utama (logo, aksen, tombol) */
+  --navy: #0f1b3d;        /* warna judul & teks gelap */
+  --abu: #3d4a66;         /* warna paragraf */
+  --biru-muda: #e6eeff;   /* dekorasi lingkaran, label, kartu */
+  --garis: #e3eaf8;       /* garis tipis / border */
+}
+
+/* ---------- 2. RESET & DASAR ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* padding tidak menambah lebar elemen */
+}
+
+html {
+  background: #fbfdff;      /* putih kebiruan sangat muda */
+  overflow-y: auto;         /* halaman bisa di-scroll ke bawah */
+  scroll-behavior: smooth;  /* scroll terasa halus */
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--abu);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: clip;         /* cegah geser ke samping, tanpa mengunci scroll ke bawah */
+}
+
+/* ---------- 3. DEKORASI LINGKARAN BIRU MUDA ----------
+   position: fixed  = menempel di layar
+   z-index: -1      = ditaruh di belakang semua konten */
+body::before,
+body::after,
+html::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  background: var(--biru-muda);
+  opacity: 0.75;
+  z-index: -1;
+}
+body::before {            /* lingkaran besar kanan atas */
+  width: 520px;
+  height: 520px;
+  top: 90px;
+  right: -190px;
+}
+body::after {             /* lingkaran kiri bawah */
+  width: 260px;
+  height: 260px;
+  bottom: -130px;
+  left: -50px;
+}
+html::after {             /* lingkaran kanan bawah */
+  width: 300px;
+  height: 300px;
+  bottom: -150px;
+  right: -60px;
+}
+
+/* ---------- 4. NAVBAR ---------- */
+.navbar {
+  border-bottom: 1px solid var(--garis);   /* garis tipis di bawah navbar */
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.navbar-isi {
+  display: flex;
+  justify-content: space-between;   /* logo kiri, menu kanan */
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--biru);
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 24px 4px;
+  margin-bottom: -1px;               /* garis menu menimpa garis navbar */
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.menu a:hover,
+.menu a.aktif {                      /* .aktif = halaman yang sedang dibuka */
+  color: var(--biru);
+  border-bottom-color: var(--biru);
+}
+
+/* ---------- 5. LAYOUT 2 KOLOM (teks kiri, gambar kanan) ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1100px;
+  min-height: calc(100vh - 80px);
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+.hero-teks   { flex: 1; }
+.hero-gambar { flex: 1; display: flex; justify-content: center; }
+.hero-gambar svg { width: 100%; max-width: 460px; height: auto; }
+
+/* ---------- 6. TEKS ---------- */
+.badge {                             /* label kecil "About Me", dll. */
+  display: inline-block;
+  background: var(--biru-muda);
+  color: var(--biru);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 16px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.sapaan {
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+h1, h2 {
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+h1 { font-size: 3.6rem; }
+h2 { font-size: 3rem; }
+
+.biru { color: var(--biru); }        /* untuk mewarnai satu kata jadi biru */
+
+.hero-teks p.deskripsi,
+.section p.deskripsi {
+  max-width: 480px;
+  margin-bottom: 18px;
+  color: var(--navy);
+}
+
+/* ---------- 7. TOMBOL ---------- */
+.tombol-group {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.tombol {
+  display: inline-block;
+  padding: 11px 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.tombol-utama {                      /* tombol biru terisi */
+  background: var(--biru);
+  color: #fff;
+  border-radius: 10px;
+  border: 2px solid var(--biru);
+}
+.tombol-utama:hover { background: #1448b8; border-color: #1448b8; }
+
+.tombol-outline {                    /* tombol garis saja */
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--biru);
+  border-radius: 30px;
+}
+.tombol-outline:hover { background: var(--biru); color: #fff; }
+
+/* ---------- 8. DAFTAR BERIKON (About & Contact) ---------- */
+.daftar {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+.daftar li {
+  display: flex;                     /* ikon & teks sejajar */
+  align-items: center;
+  gap: 14px;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+.daftar svg { width: 24px; height: 24px; flex-shrink: 0; }
+.daftar a { color: var(--navy); text-decoration: none; }
+.daftar a:hover { color: var(--biru); }
+
+/* ---------- 9. HALAMAN PROJECTS ---------- */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 2 kartu per baris */
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.card {
+  display: flex;                     /* gambar kiri, teks kanan */
+  align-items: center;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+  padding: 16px;
+}
+.card svg { width: 140px; flex-shrink: 0; height: auto; }
+
+.card h3 {
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.card p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.link-project {                      /* tombol "View Project" */
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--biru);
+  text-decoration: none;
+}
+.link-project:hover { text-decoration: underline; }
+
+/* =====================================================
+   10. RESPONSIVE - tampilan HP & tablet
+   ===================================================== */
+@media (max-width: 800px) {
+  .navbar-isi { justify-content: center; padding-top: 12px; }
+  .menu { gap: 16px; }
+  .menu a { padding: 12px 2px; }
+
+  .hero {
+    flex-direction: column;          /* teks di atas, gambar di bawah */
+    text-align: center;
+    min-height: auto;
+    padding-top: 40px;
+  }
+  .hero-teks p.deskripsi { margin-left: auto; margin-right: auto; }
+  .tombol-group { justify-content: center; }
+  .daftar { align-items: center; }
+
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 2.2rem; }
+  .sapaan { font-size: 1.6rem; }
+
+  .project-grid { grid-template-columns: 1fr; }  /* 1 kartu per baris */
+  .section { text-align: center; }
+  .section p.deskripsi { margin-left: auto; margin-right: auto; }
+  .card { text-align: left; }
+}
+
+@media (max-width: 480px) {
+  .card { flex-direction: column; text-align: center; }
+}
+
+/* =====================================================
+   11. BAGIAN TAMBAHAN (di bawah isi utama tiap halaman)
+   ===================================================== */
+.bagian {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 70px;
+}
+.bagian h3.judul-bagian {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.bagian > p {
+  max-width: 560px;
+  margin-bottom: 28px;
+}
+
+/* Grid 3 kartu */
+.kartu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.kartu-info {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+  padding: 24px;
+}
+.kartu-info .ikon {                  /* kotak biru muda berisi ikon */
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--biru-muda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.kartu-info .ikon svg { width: 24px; height: 24px; }
+.kartu-info h4 {
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.kartu-info p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Kutipan: kotak dengan garis biru di kiri */
+.kutipan {
+  max-width: 760px;
+  background: #fff;
+  border-left: 4px solid var(--biru);
+  border-radius: 0 16px 16px 0;
+  padding: 24px 28px;
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+.bagian > p.kutipan { margin-bottom: 0; }
+.kutipan p { margin-bottom: 12px; }
+.kutipan p:last-child { margin-bottom: 0; }
+.badge + .kutipan { margin-top: 12px; }
+
+/* Penutup (halaman Contact) */
+.penutup {
+  background: var(--biru-muda);
+  border-radius: 20px;
+  padding: 40px 24px;
+  text-align: center;
+}
+.penutup p {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--garis);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 28px 24px 20px;
+}
+.footer-isi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer-menu {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.footer-menu a {
+  font-size: 0.9rem;
+  color: var(--abu);
+  text-decoration: none;
+}
+.footer-menu a:hover { color: var(--biru); }
+.footer-teks {
+  max-width: 1100px;
+  margin: 18px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--garis);
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* Responsive untuk bagian tambahan */
+@media (max-width: 800px) {
+  .kartu-grid { grid-template-columns: 1fr; }
+  .bagian { text-align: center; }
+  .bagian > p { margin-left: auto; margin-right: auto; }
+  .kartu-info,
+  .kutipan { text-align: left; }
+  .footer-isi { flex-direction: column; }
+  .footer-menu { gap: 16px; flex-wrap: wrap; justify-content: center; }
+}
+/* Navigasi one page */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+/* Jarak antarbagian */
+#beranda,
+#tentang,
+#kontak {
+  scroll-margin-top: 20px;
+}
+
+/* Kartu hasil karya */
+.project-grid .card {
+  display: block;
+  padding: 10px;
+  overflow: hidden;
+}
